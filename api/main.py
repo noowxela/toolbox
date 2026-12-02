@@ -42,6 +42,7 @@ def tools() -> dict[str, list[dict[str, str]]]:
             {"id": "json", "name": "JSON formatter", "runs": "browser"},
             {"id": "time", "name": "Timestamp and time zones", "runs": "browser"},
             {"id": "diff", "name": "Text diff", "runs": "browser"},
+            {"id": "color", "name": "Color converter", "runs": "browser"},
         ]
     }
 

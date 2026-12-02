@@ -24,10 +24,11 @@
 
 ## Browser tools
 
-- QR codes, images, JSON, timestamps, and diffs stay in the browser. These pages do not call the API.
+- QR codes, images, JSON, timestamps, diffs, and colors stay in the browser. These pages do not call the API.
 - A center logo covers part of a QR code. The page raises error correction to H. A very large logo, or colors that are too close, can still fail to scan.
 - Image conversion redraws the file on a canvas, which drops metadata. Very large images can exhaust the tab. Animated GIFs become one frame. WebP encoding depends on the browser.
 - Comparing two huge, unrelated texts can be too expensive. The diff stops past a large edit distance and says so.
+- The color converter reads an 8-digit hex as ARGB (#AARRGGBB, alpha first, the Android / .NET order), not CSS #RRGGBBAA. The page says so under the input. A 4-digit hex is refused as ambiguous. HSV, CMYK, color names, and CSS4 space syntax beyond rgb() / hsl() are not read yet.
 - New page dependencies: `qrcode` (MIT), `fflate` (MIT), `yaml` (ISC), `diff` (BSD-3-Clause). Vitest is a dev dependency (MIT).
 
 ## License

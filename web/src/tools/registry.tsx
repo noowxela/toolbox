@@ -63,6 +63,16 @@ export const tools: ToolDefinition[] = [
     Component: lazy(() => import('./time/TimeTool.tsx')),
   },
   {
+    id: 'color',
+    path: '/color',
+    name: 'Color converter',
+    short: 'Color',
+    summary: 'HEX, RGB, RGBA, ARGB, and HSL, with a picker and a preview. Nothing is uploaded.',
+    where: 'On this device',
+    local: true,
+    Component: lazy(() => import('./color/ColorTool.tsx')),
+  },
+  {
     id: 'diff',
     path: '/diff',
     name: 'Text diff',

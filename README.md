@@ -10,6 +10,7 @@ Small tools on one static site. PDF to Markdown sends the file to the Python API
 | JSON formatter | `#/json` | Browser |
 | Timestamp & time zones | `#/time` | Browser |
 | Text diff | `#/diff` | Browser |
+| Color converter | `#/color` | Browser |
 
 The tool list is `#/`. Routes are hashes so GitHub Pages can host the site at `/toolbox/` without a fallback file.
 

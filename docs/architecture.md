@@ -15,6 +15,7 @@ web (Vite, GitHub Pages, base /toolbox/)
   #/json        browser
   #/time        browser
   #/diff        browser
+  #/color       browser
 
 api (FastAPI on Render)
   GET /health
