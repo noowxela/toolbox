@@ -14,37 +14,44 @@ Small tools on one static site. PDF to Markdown sends the file to the Python API
 
 The tool list is `#/`. Routes are hashes so GitHub Pages can host the site at `/toolbox/` without a fallback file.
 
-## Web
+## Run
 
 ```bash
 cd web
 npm ci
-npm test
-npm run dev
+npm run dev        # http://127.0.0.1:5173/
+npm test           # unit tests and repo checks in web/checks
+npm run lint
+npm run build      # typechecks, then builds
 ```
 
-The dev server is `http://127.0.0.1:5173/`. `npm run build` typechecks, then builds. `npm run lint` runs oxlint.
-
-PDF to Markdown reads `VITE_API_URL`. When it is unset, the page calls `http://127.0.0.1:8000`.
-
-## API
-
-The API is only required for PDF to Markdown and `GET /health`.
+The API is only needed for PDF to Markdown and `GET /health`. `GET /tools` lists every tool.
 
 ```bash
 cd api
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+pytest
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-`GET /tools` lists every tool and whether it runs in the browser or the API.
+PDF to Markdown reads `VITE_API_URL`. When it is unset, the page calls `http://127.0.0.1:8000`.
 
-## GitHub Pages
+## Deploy
 
-`.github/workflows/pages.yml` deploys on a push to `main` that changes `web/**` or the workflow file, and it can still be run by hand (`workflow_dispatch`). It builds `web/` with `VITE_BASE=/toolbox/` and `VITE_API_URL`. The variable has to be the Render service URL, because the PDF tool is in the same build. The other tools work in the published site even when the API is asleep. A push that only changes `api/` does not redeploy the site.
+- **GitHub Pages:** a push to `main` that changes `web/**` or `.github/workflows/pages.yml` deploys (or run it by hand). The `VITE_API_URL` repository variable must be the Render service URL. A push that only changes `api/` does not redeploy.
+- **Render:** `render.yaml` describes a free Python web service in Singapore, root directory `api`.
+- **CI:** `.github/workflows/ci.yml` runs lint, tests and build for `web/` and pytest for `api/` on pull requests and non-`main` branches.
 
-## Render
+## For agents
 
-`render.yaml` describes a free Python web service in Singapore. The root directory is `api`. Create that service only when asked. Do not attach this API to the food-picker services.
+- Checks: in `web/` run `npm run lint`, `npm test` and `npm run build`; in `api/` run `pytest`. CI runs all of them. The tests in `web/checks/` enforce the tool layout, the `/tools` list, offline browser tools, the README table and the type scale. Read their failure messages instead of guessing.
+- Never push or merge to `main` unless asked. A push that touches `web/**` deploys GitHub Pages.
+- A new tool is a folder `web/src/tools/<dir>/` with `<Name>Tool.tsx`, its logic in a `.ts` file, and a `*.test.ts`. Add one entry to `web/src/tools/registry.tsx`, one to `GET /tools` in `api/main.py`, and one row to the table above.
+- On-device tools never use the network. PDF to Markdown is the only tool that calls the API.
+- Do not attach this API to the food-picker Render services. Create the Render service only when asked.
+- PyMuPDF is AGPL. Ask before any closed or commercial use.
+- Rejected on purpose: react-router, BrowserRouter with a `404.html` copy, Marker, Docling, and fetching PDFs by URL. The reasons are in `docs/sdd/`.
+- Look: a quiet tool, not a poster, with one display size (the page title). Keep new UI on the existing type scale and CSS variables in `web/src/index.css`.
+- If a dev server is already running on 5173, 5180, 3000 or 4321, use another port, for example `npx vite --port 4395 --strictPort`.
