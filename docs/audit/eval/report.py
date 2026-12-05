@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scorecard + pre-registered rule. usage: report.py <task> [--json]  (pilot runs are excluded)"""
-import json, pathlib, statistics, sys
+import json, pathlib, statistics, subprocess, sys
 
 HOME = pathlib.Path.home()
 EVAL = HOME / "toolbox-eval"
@@ -23,12 +23,14 @@ for r in runs:
     if rid in rev:
         try: judge = json.loads((EVAL / "judge" / rev[rid] / "judge.json").read_text())["score"]
         except Exception: pass
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=EVAL / "runs" / rid / "repo", capture_output=True, text=True).stdout.splitlines()
+    text_edits = sorted(l[3:] for l in st if l[3:].startswith(("README.md", "docs", "CLAUDE.md")))
     obj = g["objective_score_of_9"]
     total = obj + 0.1 * judge if judge is not None else obj * 10 / 9
     rows.append({"id": rid, "cond": r["cond"], "label": r["label"], "objective": obj, "judge": judge, "score": round(total, 2),
                  "valid": a["valid"], "opened": a["opened"], "searched": a["searched_or_listed_only"], "never": a["never_touched"],
                  "cost": m.get("total_cost_usd"), "seconds": m.get("seconds"), "turns": m.get("num_turns"),
-                 "contract": g["contract"], "protected_modified": g["protected_modified"], "components": g["components"]})
+                 "contract": g["contract"], "text_edits": text_edits, "denied_external": a.get("denied_external_attempts"), "protected_modified": g["protected_modified"], "components": g["components"]})
 
 def med(c):
     v = [x["score"] for x in rows if x["cond"] == c and x["valid"]]
@@ -57,6 +59,6 @@ if "--json" in sys.argv:
 else:
     print(f"task {task}")
     for r in sorted(rows, key=lambda x: (x["cond"], x["label"])):
-        print(f'{r["cond"]} {r["label"]:8} id={r["id"]} score={r["score"]:5} (obj {r["objective"]}/9, judge {r["judge"]}) valid={r["valid"]} cost=${r["cost"]} {r["seconds"]}s turns={r["turns"]} opened={r["opened"]}')
+        print(f'{r["cond"]} {r["label"]:8} id={r["id"]} score={r["score"]:5} (obj {r["objective"]}/9, judge {r["judge"]}) valid={r["valid"]} cost=${r["cost"]} {r["seconds"]}s turns={r["turns"]} opened={r["opened"]} text_edits={r["text_edits"]}')
     print("medians", meds, "ranges", ranges)
     print("decision", json.dumps(decision))

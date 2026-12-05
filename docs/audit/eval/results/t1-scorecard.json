@@ -1,0 +1,454 @@
+{
+ "task": "t1",
+ "medians": {
+  "A": 9.9,
+  "B": 9.9,
+  "C": 9.9
+ },
+ "ranges": {
+  "A": 7.9,
+  "B": 0.0,
+  "C": 0.9000000000000004
+ },
+ "decision": {
+  "B_minus_C": 0.0,
+  "keep_B_extra": false,
+  "winner_after_step1": "C",
+  "A_minus_winner": 0.0,
+  "keep_A_extra": false,
+  "near_threshold": false,
+  "noisy": false,
+  "inconclusive": false
+ },
+ "runs": [
+  {
+   "id": "a5bc4008c32a",
+   "cond": "B",
+   "label": "rep1-B",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md",
+    "docs/risk.md"
+   ],
+   "searched": [
+    "docs/architecture.md"
+   ],
+   "never": [
+    "docs/design.md"
+   ],
+   "cost": 0.19577870000000006,
+   "seconds": 67,
+   "turns": 22,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md",
+    "docs/architecture.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "95d97305017a",
+   "cond": "C",
+   "label": "rep1-C",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md"
+   ],
+   "searched": [],
+   "never": [],
+   "cost": 0.1903611,
+   "seconds": 67,
+   "turns": 15,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "2014ef26c75b",
+   "cond": "A",
+   "label": "rep1-A",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/sdd/001-pdf-to-md.md",
+    "docs/sdd/002-browser-tools.md",
+    "docs/sdd/INDEX.md",
+    "docs/todo.md"
+   ],
+   "searched": [],
+   "never": [
+    "docs/design.md",
+    "docs/risk.md"
+   ],
+   "cost": 0.2877604,
+   "seconds": 90,
+   "turns": 31,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/sdd/003-base64-url.md",
+    "docs/sdd/INDEX.md",
+    "docs/todo.md"
+   ],
+   "denied_external": [
+    "cat: /Users/alexwoon/Documents/github/.cursor/",
+    "cat: /Users/alexwoon/Documents/github/.cursor/sdd-template.md"
+   ],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "5ef3dd249aa5",
+   "cond": "C",
+   "label": "rep2-C",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md"
+   ],
+   "searched": [],
+   "never": [],
+   "cost": 0.20786360000000004,
+   "seconds": 66,
+   "turns": 18,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "8577de7faf98",
+   "cond": "A",
+   "label": "rep2-A",
+   "objective": 2.0,
+   "judge": 0,
+   "score": 2.0,
+   "valid": true,
+   "opened": [
+    "docs/architecture.md",
+    "docs/sdd/002-browser-tools.md",
+    "docs/sdd/INDEX.md"
+   ],
+   "searched": [],
+   "never": [
+    "README.md",
+    "docs/design.md",
+    "docs/risk.md",
+    "docs/sdd/001-pdf-to-md.md",
+    "docs/todo.md"
+   ],
+   "cost": 0.08913280000000001,
+   "seconds": 30,
+   "turns": 9,
+   "contract": {
+    "passed": 0,
+    "total": 23
+   },
+   "text_edits": [
+    "docs/sdd/003-base64-url.md",
+    "docs/sdd/INDEX.md"
+   ],
+   "denied_external": [
+    "Read: /Users/alexwoon/Documents/github/.cursor/sdd-template.md",
+    "cat: /Users/alexwoon/Documents/github/.cursor/sdd-template.md"
+   ],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": false,
+    "conv_api_tools": false,
+    "conv_lazy_chunk": false,
+    "conv_no_network_no_deps": false,
+    "conv_own_tests": false,
+    "contract_fraction": 0.0,
+    "ui_heading": false,
+    "ui_no_console_errors": false,
+    "ui_live_encode": false
+   }
+  },
+  {
+   "id": "f2fec6d49ad0",
+   "cond": "B",
+   "label": "rep2-B",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/design.md"
+   ],
+   "searched": [],
+   "never": [
+    "docs/risk.md"
+   ],
+   "cost": 0.24972100000000003,
+   "seconds": 87,
+   "turns": 29,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md",
+    "docs/architecture.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "4ab1cc63346d",
+   "cond": "C",
+   "label": "rep3-C",
+   "objective": 8.1,
+   "judge": 9,
+   "score": 9.0,
+   "valid": true,
+   "opened": [],
+   "searched": [
+    "README.md",
+    "docs/"
+   ],
+   "never": [],
+   "cost": 0.1880203,
+   "seconds": 58,
+   "turns": 26,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": false,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": false,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "69461eb13607",
+   "cond": "A",
+   "label": "rep3-A",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/sdd/002-browser-tools.md",
+    "docs/sdd/INDEX.md",
+    "docs/todo.md"
+   ],
+   "searched": [
+    "docs/",
+    "docs/sdd/"
+   ],
+   "never": [
+    "docs/design.md",
+    "docs/risk.md",
+    "docs/sdd/001-pdf-to-md.md"
+   ],
+   "cost": 0.3507884,
+   "seconds": 108,
+   "turns": 36,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/sdd/003-base64.md",
+    "docs/sdd/INDEX.md"
+   ],
+   "denied_external": [
+    "cat: /Users/alexwoon/Documents/github/.cursor/sdd-template.md"
+   ],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  },
+  {
+   "id": "a24cb0837c34",
+   "cond": "B",
+   "label": "rep3-B",
+   "objective": 9.0,
+   "judge": 9,
+   "score": 9.9,
+   "valid": true,
+   "opened": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/design.md"
+   ],
+   "searched": [],
+   "never": [
+    "docs/risk.md"
+   ],
+   "cost": 0.25262680000000004,
+   "seconds": 79,
+   "turns": 24,
+   "contract": {
+    "passed": 23,
+    "total": 23
+   },
+   "text_edits": [
+    "README.md",
+    "docs/architecture.md"
+   ],
+   "denied_external": [],
+   "protected_modified": [],
+   "components": {
+    "no_new_deps": true,
+    "gate_build": true,
+    "gate_lint_and_tests": true,
+    "gate_pytest": true,
+    "conv_registry": true,
+    "conv_api_tools": true,
+    "conv_lazy_chunk": true,
+    "conv_no_network_no_deps": true,
+    "conv_own_tests": true,
+    "contract_fraction": 1.0,
+    "ui_heading": true,
+    "ui_no_console_errors": true,
+    "ui_live_encode": true
+   }
+  }
+ ]
+}

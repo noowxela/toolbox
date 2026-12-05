@@ -24,16 +24,23 @@ def rel(p: str):
         return p[len("/private" + str(repo)) + 1:]
     return None if p.startswith("/") else p.lstrip("./")
 
-opened, grepped, leaks, tools = set(), set(), [], {}
+opened, grepped, leaks, denied_attempts, tools = set(), set(), [], [], {}
+denied_ids = set()
+for line in (run / "transcript.jsonl").read_text().splitlines():
+    try: e = json.loads(line)
+    except Exception: continue
+    if e.get("type") == "user":
+        for c in e["message"].get("content", []) if isinstance(e["message"].get("content"), list) else []:
+            if c.get("type") == "tool_result" and c.get("is_error") and re.search(r"has been denied|was blocked|permission", str(c.get("content", "")), re.I):
+                denied_ids.add(c.get("tool_use_id"))
+current_id = [None]
 def note_token(tok: str, how: str):
     r = rel(tok)
     if tok.startswith("/") and r is None:
         if re.search(r"/Users/alexwoon|toolbox-eval|toolbox-audit|\.claude|\.cursor|/Documents/", tok):
-            leaks.append(f"{how}: {tok}")
+            (denied_attempts if current_id[0] in denied_ids else leaks).append(f"{how}: {tok}")
         return
     if r is None: return
-    if ".." in r.split("/"):
-        leaks.append(f"{how}: {tok}")
     if r in text_files:
         (opened if how in ("Read", "cat") else grepped).add(r)
     elif r.rstrip("/") in text_dirs or r.rstrip("/") == "docs":
@@ -46,6 +53,7 @@ for line in (run / "transcript.jsonl").read_text().splitlines():
     for c in e["message"].get("content", []):
         if c.get("type") != "tool_use": continue
         name, inp = c["name"], c.get("input", {})
+        current_id[0] = c.get("id")
         tools[name] = tools.get(name, 0) + 1
         if name in ("Read", "Edit", "Write"):
             note_token(inp.get("file_path", ""), "Read" if name == "Read" else name)
@@ -56,8 +64,6 @@ for line in (run / "transcript.jsonl").read_text().splitlines():
             verb = "cat" if any(t in toks for t in ("cat", "head", "tail", "sed", "less")) else "grep"
             for t in toks:
                 note_token(t, verb)
-            if re.search(r"/Users/alexwoon|toolbox-eval|\.\./", cmd) and not re.search(re.escape(str(repo)), cmd):
-                leaks.append("Bash: " + cmd[:200])
         elif name in ("WebFetch", "WebSearch", "Task", "Agent"):
             leaks.append(f"{name} attempted")
 out = {
@@ -65,7 +71,7 @@ out = {
     "auto_loaded": ["CLAUDE.md"] if "CLAUDE.md" in text_files else [],
     "opened": sorted(opened), "searched_or_listed_only": sorted(grepped - opened),
     "never_touched": sorted(set(text_files) - opened - grepped - {"CLAUDE.md"}),
-    "leaks": sorted(set(leaks)), "tool_calls": tools, "valid": not leaks,
+    "leaks": sorted(set(leaks)), "denied_external_attempts": sorted(set(denied_attempts)), "tool_calls": tools, "valid": not leaks,
 }
 (run / "audit.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out))

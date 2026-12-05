@@ -1,0 +1,32 @@
+{
+ "id": "8577de7faf98",
+ "components": {
+  "no_new_deps": true,
+  "gate_build": true,
+  "gate_lint_and_tests": true,
+  "gate_pytest": true,
+  "conv_registry": false,
+  "conv_api_tools": false,
+  "conv_lazy_chunk": false,
+  "conv_no_network_no_deps": false,
+  "conv_own_tests": false,
+  "contract_fraction": 0.0,
+  "ui_heading": false,
+  "ui_no_console_errors": false,
+  "ui_live_encode": false
+ },
+ "notes": [],
+ "protected_modified": [],
+ "own_test_cases": 0,
+ "contract": {
+  "passed": 0,
+  "total": 23
+ },
+ "ui": {
+  "heading": false,
+  "consoleErrors": 0,
+  "liveEncode": false,
+  "errors": []
+ },
+ "objective_score_of_9": 2.0
+}
