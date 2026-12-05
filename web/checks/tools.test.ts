@@ -30,7 +30,7 @@ describe('tool registry (web/src/tools/registry.tsx)', () => {
 
   it('lazy-loads <id>/<Name>Tool.tsx from its own folder', () => {
     for (const e of entries) {
-      expect(e.importPath, e.id).toMatch(/^\.\/[a-z-]+\/[A-Z][A-Za-z]*Tool\.tsx$/)
+      expect(e.importPath, e.id).toMatch(/^\.\/[a-z0-9-]+\/[A-Z][A-Za-z0-9]*Tool\.tsx$/)
       expect(() => readFileSync(join(toolsDir, e.importPath), 'utf8'), `${e.importPath} exists`).not.toThrow()
     }
   })

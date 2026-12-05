@@ -24,14 +24,14 @@ describe('docs stay true to the code', () => {
   it('only mentions tool routes that are registered', () => {
     const routes = new Set(entries.map((e) => `#${e.path}`))
     for (const file of docFiles) {
-      for (const [, route] of read(file).matchAll(/`(#\/[a-z][a-z-]*)`/g)) {
+      for (const [, route] of read(file).matchAll(/`(#\/[a-z][a-z0-9-]*)`/g)) {
         expect(routes.has(route), `${file} mentions \`${route}\`, which is not in registry.tsx`).toBe(true)
       }
     }
   })
 
   it.skipIf(!exists('README.md') || !/\| Tool \| Route \|/.test(read('README.md')))('keeps the README tool table equal to the registry', () => {
-    const rows = [...read('README.md').matchAll(/^\| (?!Tool |---)[^|]+\| `(#\/[a-z-]+)` \| ([^|]+) \|$/gm)].map((m) => ({
+    const rows = [...read('README.md').matchAll(/^\| (?!Tool |---)[^|]+\| `(#\/[a-z0-9-]+)` \| ([^|]+) \|$/gm)].map((m) => ({
       route: m[1],
       where: m[2].trim(),
     }))
@@ -45,7 +45,7 @@ describe('docs stay true to the code', () => {
   it.skipIf(!exists('docs/todo.md'))('has no open todo for a tool that already exists', () => {
     const open = read('docs/todo.md').split('\n').filter((line) => /^- \[ \]/.test(line))
     for (const line of open) {
-      for (const [, route] of line.matchAll(/`(#\/[a-z-]+)`/g)) {
+      for (const [, route] of line.matchAll(/`(#\/[a-z0-9-]+)`/g)) {
         expect(entries.some((e) => `#${e.path}` === route), `open todo for ${route}, but it is already registered: tick it`).toBe(false)
       }
     }
