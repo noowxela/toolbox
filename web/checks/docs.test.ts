@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { exists, read, registryEntries, repoRoot } from './repo.ts'
 
 const entries = registryEntries()
-const docFiles = ['README.md', ...(exists('docs') ? readdirSync(join(repoRoot, 'docs'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`) : [])].filter((f) => exists(f))
+// docs/archive holds frozen pre-audit docs for humans; they are not validated against the code.
+const docFiles = ['README.md', ...(exists('docs') ? readdirSync(join(repoRoot, 'docs'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md') && !f.startsWith('archive')).map((f) => `docs/${f}`) : [])].filter((f) => exists(f))
 
 describe('docs stay true to the code', () => {
   it('names no machine-specific absolute paths', () => {
