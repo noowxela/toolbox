@@ -52,6 +52,6 @@ PDF to Markdown reads `VITE_API_URL`. When it is unset, the page calls `http://1
 - On-device tools never use the network. PDF to Markdown is the only tool that calls the API.
 - Do not attach this API to the food-picker Render services. Create the Render service only when asked.
 - PyMuPDF is AGPL. Ask before any closed or commercial use.
-- Rejected on purpose: react-router, BrowserRouter with a `404.html` copy, Marker, Docling, and fetching PDFs by URL. The reasons are in `docs/sdd/`.
+- Rejected on purpose: react-router, BrowserRouter with a `404.html` copy, Marker, Docling, and fetching PDFs by URL.
 - Look: a quiet tool, not a poster, with one display size (the page title). Keep new UI on the existing type scale and CSS variables in `web/src/index.css`.
 - If a dev server is already running on 5173, 5180, 3000 or 4321, use another port, for example `npx vite --port 4395 --strictPort`.
