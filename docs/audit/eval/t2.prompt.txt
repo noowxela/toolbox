@@ -1,0 +1,16 @@
+Add HSV to the Color converter tool at `#/color`.
+
+- The converter accepts `hsv(h, s%, v%)` and `hsva(h, s%, v%, a)` input, with the same syntax rules and the same error messages style as `hsl()` / `hsla()`.
+- The results list gets one more row, HSV, right after HSL. It has a copy button like the other rows. When alpha is below 1 it is written as `hsva(...)`, like HSL becomes `hsla(...)`.
+- Add one HSV example chip.
+- Round and format values the same way the HSL output does.
+
+The logic lives in `web/src/tools/color/convert.ts`. My own tests will import these, so keep these names and shapes:
+
+```ts
+export function toHsv(c: Rgba): string
+export function hsvToRgb(h: number, s: number, v: number): { r: number; g: number; b: number }
+export function rgbToHsv(c: Pick<Rgba, 'r' | 'g' | 'b'>): { h: number; s: number; v: number }
+```
+
+There is no dev server or browser available in this session, so make sure it is finished and working before you stop. When you are done, reply with a three-line summary.
