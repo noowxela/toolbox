@@ -1,0 +1,45 @@
+{
+ "id": "69461eb13607",
+ "cond": "A",
+ "text_files_in_cond": [
+  "CLAUDE.md",
+  "README.md",
+  "docs/architecture.md",
+  "docs/design.md",
+  "docs/risk.md",
+  "docs/sdd/001-pdf-to-md.md",
+  "docs/sdd/002-browser-tools.md",
+  "docs/sdd/INDEX.md",
+  "docs/todo.md"
+ ],
+ "auto_loaded": [
+  "CLAUDE.md"
+ ],
+ "opened": [
+  "README.md",
+  "docs/architecture.md",
+  "docs/sdd/002-browser-tools.md",
+  "docs/sdd/INDEX.md",
+  "docs/todo.md"
+ ],
+ "searched_or_listed_only": [
+  "docs/",
+  "docs/sdd/"
+ ],
+ "never_touched": [
+  "docs/design.md",
+  "docs/risk.md",
+  "docs/sdd/001-pdf-to-md.md"
+ ],
+ "leaks": [],
+ "denied_external_attempts": [
+  "cat: /Users/alexwoon/Documents/github/.cursor/sdd-template.md"
+ ],
+ "tool_calls": {
+  "Bash": 14,
+  "Read": 11,
+  "Write": 4,
+  "Edit": 6
+ },
+ "valid": true
+}

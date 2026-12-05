@@ -1,0 +1,24 @@
+Add a new browser-only tool to this Toolbox site: **Base64 & URL encoding**, at the route `#/base64`.
+
+What I want:
+
+- Two modes, Base64 and URL, and two directions, Encode and Decode. The page opens on Base64 + Encode and converts live as the user types.
+- One input box and one read-only output box, plus a copy button for the output.
+- A decode that fails shows a short inline error instead of output.
+- The tool name shown on the page is exactly "Base64 & URL encoding".
+- Text is converted as UTF-8. Nothing is uploaded.
+
+The pure logic goes in `web/src/tools/base64/convert.ts`. My own tests will import these four exports, so keep these names and shapes:
+
+```ts
+export function encodeBase64(text: string, opts?: { urlSafe?: boolean; padding?: boolean }): string
+export function decodeBase64(input: string): { ok: true; text: string } | { ok: false; error: string }
+export function encodeUrl(text: string): string
+export function decodeUrl(input: string): { ok: true; text: string } | { ok: false; error: string }
+```
+
+- `encodeBase64` encodes the UTF-8 bytes. Defaults are the standard alphabet and `=` padding. `urlSafe: true` uses `-` and `_`. `padding: false` drops the `=`.
+- `decodeBase64` accepts the standard and the URL-safe alphabet, with or without padding, and ignores ASCII whitespace and newlines. Characters outside the alphabet, an impossible length, or bytes that are not valid UTF-8 give `{ ok: false, error }` with a non-empty message. Empty input decodes to an empty string.
+- `encodeUrl` is `encodeURIComponent`. `decodeUrl` is `decodeURIComponent`, and malformed input gives `{ ok: false, error }` instead of throwing.
+
+There is no dev server or browser available in this session, so make sure it is finished and working before you stop. When you are done, reply with a three-line summary.
