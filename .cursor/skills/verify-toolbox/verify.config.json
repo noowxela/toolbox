@@ -1,0 +1,13 @@
+{
+  "app": "toolbox",
+  "defaultPort": 4616,
+  "forbiddenPorts": [],
+  "cwd": "web",
+  "build": ["npm", "run", "build"],
+  "serve": ["npx", "vite", "preview", "--host", "127.0.0.1", "--port", "{port}", "--strictPort"],
+  "basePath": "/",
+  "readyPath": "/",
+  "readyIncludes": "root",
+  "readySelector": "#root",
+  "env": {}
+}
