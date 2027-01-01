@@ -5,7 +5,7 @@ description: Launch Toolbox (noowxela/toolbox, static Vite + React tools site in
 
 # Verify toolbox
 
-Toolbox is a static Vite + React + TypeScript site in `web/` with hash routes: `#/` tool list, `#/pdf-to-md`, `#/qr`, `#/image`, `#/json`, `#/time`, `#/diff`, `#/color`. The header nav lists `All tools`, `PDF`, `QR`, `Images`, `JSON`, `Time`, `Color`, `Diff`, plus a `Dark`/`Light` theme toggle. All tools except PDF to Markdown run in the browser. PDF to Markdown posts the file to the Python API in `api/` (`VITE_API_URL`, default `http://127.0.0.1:8000`). Local preview serves the site at `/`; GitHub Pages serves it at `/toolbox/` (hash routes work under both).
+Toolbox is a static Vite + React + TypeScript site in `web/` with hash routes: `#/` tool list, `#/pdf-to-md`, `#/qr`, `#/image`, `#/remove-bg`, `#/json`, `#/time`, `#/diff`, `#/color`. The header nav lists `All tools`, `PDF`, `QR`, `Images`, `Cutout`, `JSON`, `Time`, `Color`, `Diff`, plus a `Dark`/`Light` theme toggle. All tools except PDF to Markdown run in the browser. PDF to Markdown posts the file to the Python API in `api/` (`VITE_API_URL`, default `http://127.0.0.1:8000`). Local preview serves the site at `/`; GitHub Pages serves it at `/toolbox/` (hash routes work under both).
 
 All commands run from the repo root. The driver is `.cursor/skills/verify-toolbox/scripts/verify-web.cjs` (Node 22+, only `web/`'s own `npm ci`; browser commands need Chrome, override with `CHROME=/path/to/chrome`). Run it with no arguments to list commands. Settings are in `verify.config.json` next to `SKILL.md`.
 
