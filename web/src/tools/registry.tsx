@@ -43,6 +43,16 @@ export const tools: ToolDefinition[] = [
     Component: lazy(() => import('./image/ImageTool.tsx')),
   },
   {
+    id: 'remove-bg',
+    path: '/remove-bg',
+    name: 'Remove background',
+    short: 'Cutout',
+    summary: 'Cut the subject out of a photo and save a PNG. The model runs on this device, so photos stay here.',
+    where: 'On this device',
+    local: true,
+    Component: lazy(() => import('./background/BackgroundTool.tsx')),
+  },
+  {
     id: 'json',
     path: '/json',
     name: 'JSON formatter',

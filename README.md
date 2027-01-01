@@ -7,6 +7,7 @@ Small tools on one static site. PDF to Markdown sends the file to the Python API
 | PDF to Markdown | `#/pdf-to-md` | API |
 | QR code | `#/qr` | Browser |
 | Image compress & convert | `#/image` | Browser |
+| Remove background | `#/remove-bg` | Browser |
 | JSON formatter | `#/json` | Browser |
 | Timestamp & time zones | `#/time` | Browser |
 | Text diff | `#/diff` | Browser |
@@ -49,7 +50,7 @@ PDF to Markdown reads `VITE_API_URL`. When it is unset, the page calls `http://1
 - Checks: in `web/` run `npm run lint`, `npm test` and `npm run build`; in `api/` run `pytest`. CI runs all of them. The tests in `web/checks/` enforce the tool layout, the `/tools` list, offline browser tools, the README table and the type scale. Read their failure messages instead of guessing.
 - Never push or merge to `main` unless asked. A push that touches `web/**` deploys GitHub Pages.
 - A new tool is a folder `web/src/tools/<dir>/` with `<Name>Tool.tsx`, its logic in a `.ts` file, and a `*.test.ts`. Add one entry to `web/src/tools/registry.tsx`, one to `GET /tools` in `api/main.py`, and one row to the table above.
-- On-device tools never use the network. PDF to Markdown is the only tool that calls the API.
+- On-device tools never use the network. PDF to Markdown is the only tool that calls the API. Remove background loads its model and WebAssembly runtime from this site, like any other static file, and sends nothing. The model's source and licence are in `web/src/tools/background/model/README.md`.
 - Do not attach this API to the food-picker Render services. Create the Render service only when asked.
 - PyMuPDF is AGPL. Ask before any closed or commercial use.
 - Rejected on purpose: react-router, BrowserRouter with a `404.html` copy, Marker, Docling, and fetching PDFs by URL.
